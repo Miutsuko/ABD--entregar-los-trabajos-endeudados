@@ -1,0 +1,32 @@
+CREATE TABLE estudiantes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
+    edad INTEGER,
+    carrera TEXT,
+    promedio REAL,
+    ciudad TEXT
+);
+
+INSERT INTO estudiantes (nombre, edad, carrera, promedio, ciudad) VALUES
+('Camila Fernández', 22, 'Ingeniería', 8.5, 'Madrid'),
+('Mateo González', 25, 'Medicina', 9.2, 'Barcelona'),
+('Valentina Romero', 20, 'Ingeniería', 7.8, 'Madrid'),
+('Tomás Herrera', 23, 'Derecho', 8.0, 'Valencia'),
+('Lucía Martínez', 21, 'Medicina', 9.5, 'Barcelona'),
+('Franco Castro', 24, 'Ingeniería', 6.9, 'Sevilla'),
+('Martina Silva', 19, 'Derecho', 8.8, 'Madrid'),
+('Nicolás Ramírez', 26, 'Medicina', 7.5, 'Valencia');
+
+
+-- Objetivo: Mostrar por cada carrera la cantidad de estudiantes,
+-- el promedio general y la edad promedio, solo para carreras con más de 2 estudiantes.
+
+SELECT carrera,
+
+ COUNT(*) AS cantidad_estudiantes,
+ AVG(promedio) AS promedio_general,
+ AVG(edad) AS edad_promedio
+
+FROM estudiantes
+GROUP BY carrera
+HAVING COUNT(*) > 2;
